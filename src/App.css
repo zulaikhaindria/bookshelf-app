@@ -1,0 +1,434 @@
+/* Reset & General Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #a2d5e2 0%, #8e9cc4 50%, #d4b4c8 100%);
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.App {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Header */
+h1 {
+  color: #2d3e4e;
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.3);
+}
+
+.App > p {
+  color: #3d4e5e;
+  text-align: center;
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  font-weight: 500;
+}
+
+/* Form Container */
+.form-container {
+  background: rgba(255, 250, 253, 0.95);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(142, 156, 196, 0.2);
+  margin-bottom: 40px;
+  border: 2px solid rgba(212, 180, 200, 0.3);
+}
+
+.form-container h2 {
+  color: #7a8eb8;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.form-container input,
+.form-container select {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border: 2px solid #d4b4c8;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+  background: white;
+  color: #2d3e4e;
+}
+
+.form-container input:focus,
+.form-container select:focus {
+  outline: none;
+  border-color: #8e9cc4;
+}
+
+/* Fix number input spinner buttons */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+  background-color: #e8d4e0;
+  color: #7a8eb8;
+  border-radius: 3px;
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  margin-left: 3px;
+}
+
+input[type="number"]::-webkit-inner-spin-button:hover,
+input[type="number"]::-webkit-outer-spin-button:hover {
+  background-color: #d4b4c8;
+}
+
+/* Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.form-container button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #8e9cc4 0%, #a2d5e2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.form-container button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(142, 156, 196, 0.4);
+}
+
+.form-container button:active {
+  transform: translateY(0);
+}
+
+/* Edit Buttons */
+.edit-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-buttons button {
+  flex: 1;
+}
+
+.btn-update {
+  background: linear-gradient(135deg, #8e9cc4 0%, #a2d5e2 100%);
+}
+
+.btn-cancel {
+  background: linear-gradient(135deg, #d4b4c8 0%, #e8c9d8 100%);
+}
+
+/* Books Container */
+.books-container {
+  background: rgba(255, 250, 253, 0.95);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(142, 156, 196, 0.2);
+  border: 2px solid rgba(212, 180, 200, 0.3);
+}
+
+.books-container h2 {
+  color: #7a8eb8;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.empty-message {
+  text-align: center;
+  color: #8e9cc4;
+  font-size: 1.1rem;
+  padding: 40px 20px;
+}
+
+/* Books Grid */
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* Book Card */
+.book-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(142, 156, 196, 0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+  border-left: 5px solid #8e9cc4;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(142, 156, 196, 0.25);
+}
+
+.book-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  gap: 10px;
+}
+
+.book-header h3 {
+  color: #2d3e4e;
+  font-size: 1.3rem;
+  flex: 1;
+  word-wrap: break-word;
+}
+
+/* Status Badge */
+.status-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.status-badge.belum {
+  background: #fde8f0;
+  color: #9c4a6a;
+}
+
+.status-badge.sedang {
+  background: #dfe8f5;
+  color: #4a6a9c;
+}
+
+.status-badge.selesai {
+  background: #e0f2f7;
+  color: #3a7a8a;
+}
+
+/* Book Info */
+.book-author,
+.book-year {
+  color: #666;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+/* Book Actions */
+.book-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.book-actions button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-edit {
+  background: #7a8eb8;
+  color: white;
+}
+
+.btn-edit:hover {
+  background: #6a7ea8;
+  transform: translateY(-2px);
+}
+
+.btn-delete {
+  background: #c89db8;
+  color: white;
+}
+
+.btn-delete:hover {
+  background: #b88da8;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .books-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-container,
+  .books-container {
+    padding: 20px;
+  }
+}
+
+/* Rating Section */
+.rating-section {
+  margin-bottom: 15px;
+}
+
+.rating-section label {
+  display: block;
+  color: #7a8eb8;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.star-picker {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.star-picker span:hover {
+  transform: scale(1.2);
+}
+
+/* Textarea untuk Review */
+textarea {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border: 2px solid #d4b4c8;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  resize: vertical;
+  transition: border-color 0.3s;
+  background: white;
+  color: #2d3e4e;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #8e9cc4;
+}
+
+/* Books Header dengan Filter */
+.books-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.books-header h2 {
+  margin: 0;
+}
+
+.filter-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-section label {
+  color: #7a8eb8;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.filter-select {
+  padding: 8px 12px;
+  border: 2px solid #a2d5e2;
+  border-radius: 8px;
+  background: white;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: #2d3e4e;
+}
+
+.filter-select:focus {
+  outline: none;
+  background: #f8fbfd;
+  border-color: #8e9cc4;
+}
+
+/* Book Rating Display */
+.book-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 10px;
+  background: #f8f9fd;
+  border-radius: 8px;
+  border: 2px solid #d4b4c8;
+}
+
+.rating-label {
+  font-weight: 600;
+  color: #7a8eb8;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+}
+
+.rating-number {
+  color: #7a8eb8;
+  font-size: 0.9rem;
+  margin-left: 5px;
+  font-weight: 600;
+}
+
+/* Book Review Display */
+.book-review {
+  margin: 15px 0;
+  padding: 12px;
+  background: #f8f9fd;
+  border-left: 4px solid #8e9cc4;
+  border-radius: 5px;
+}
+
+.review-label {
+  font-weight: 600;
+  color: #7a8eb8;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+}
+
+.review-text {
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Responsive untuk Filter */
+@media (max-width: 768px) {
+  .books-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .filter-section {
+    width: 100%;
+  }
+  
+  .filter-select {
+    flex: 1;
+  }
+}
